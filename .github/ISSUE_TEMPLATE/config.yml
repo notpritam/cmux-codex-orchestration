@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussion or usage question
+    url: https://github.com/
+    about: Use the future public repo discussions area for questions that are not workflow bugs or improvement proposals.

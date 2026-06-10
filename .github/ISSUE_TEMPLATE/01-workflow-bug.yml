@@ -1,0 +1,40 @@
+name: Workflow bug
+description: Report a failure or confusing behavior in the cmux/Codex orchestration flow.
+title: "[workflow bug] "
+labels: ["workflow-bug", "triage"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the failed or confusing flow.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste command output, run directory, track.md path, screenshot notes, or logs.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, cmux version/commit, Codex command, and skill version/commit.
+    validations:
+      required: false
+  - type: input
+    id: ledger-id
+    attributes:
+      label: Ledger id
+      description: Optional CCO-... id from scripts/propose-improvement.sh.
+    validations:
+      required: false

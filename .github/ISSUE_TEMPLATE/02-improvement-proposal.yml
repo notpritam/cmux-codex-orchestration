@@ -1,0 +1,38 @@
+name: Improvement proposal
+description: Suggest a durable improvement to the skill, scripts, or public workflow.
+title: "[improvement] "
+labels: ["improvement", "triage"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from real use
+      description: Link a run, command, failure, or repeated user need.
+    validations:
+      required: true
+  - type: dropdown
+    id: destination
+    attributes:
+      label: Suggested destination
+      multiple: false
+      options:
+        - local skill docs
+        - local script
+        - public/community process
+        - upstream cmux/Codex
+    validations:
+      required: true
+  - type: input
+    id: ledger-id
+    attributes:
+      label: Ledger id
+      description: Optional CCO-... id from scripts/propose-improvement.sh.
+    validations:
+      required: false

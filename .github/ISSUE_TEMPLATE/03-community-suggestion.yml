@@ -1,0 +1,36 @@
+name: Community suggestion
+description: Share a user workflow idea that may become a tracked improvement.
+title: "[community] "
+labels: ["community", "triage"]
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: who-benefits
+    attributes:
+      label: Who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: current-workaround
+    attributes:
+      label: Current workaround
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: Evidence or example
+    validations:
+      required: false
+  - type: input
+    id: ledger-id
+    attributes:
+      label: Ledger id
+      description: Optional CCO-... id from scripts/propose-improvement.sh.
+    validations:
+      required: false

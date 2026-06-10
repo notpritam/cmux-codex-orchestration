@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cmux Codex Orchestration"
+  short_description: "Codex-first cmux worker flow"
+  default_prompt: "Use $cmux-codex-orchestration to run this task through visible Codex workers in cmux with tracking, review, and learning capture."

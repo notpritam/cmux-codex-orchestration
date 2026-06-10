@@ -112,11 +112,17 @@ Use normal project commit conventions when the target repo is a git repo.
 Recommended commit shape:
 
 ```bash
-git status --short
+git status --short                                       # surface unrelated pre-existing staged/dirty files
 git diff -- <paths>
-git add <paths>
+./node_modules/.bin/prettier --write <paths>             # or the project formatter — see note below
+git add <paths>                                          # stage ONLY task files by explicit path; never `git add -A` / `git commit -a`
+test "$(git diff --cached --name-only | wc -l)" -eq <N>  # guard: exactly the expected files are staged
 git commit -m "<type>: <short imperative summary>"
 ```
+
+Run the project formatter **before** staging: husky/lint-staged Prettier (or `eslint --fix`) gates reject unformatted code even when `typecheck` and `static-analysis` pass, and abort the commit — a wasted retry. (`CCO-388FBEA20A`)
+
+Never bundle pre-existing staged/dirty files that are unrelated to the task. Stage by explicit path and verify the staged count; if other files were already staged, use `git commit -- <paths>` so only the task files land. (`CCO-033125BFB7`)
 
 Commit body for orchestration-heavy work:
 

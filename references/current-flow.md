@@ -115,6 +115,10 @@ cmux read-screen --workspace <workspace> --surface <surface> --scrollback --line
 
 Screen reads are heuristic. Before treating `needs_input` as a real blocker, inspect the visible screen.
 
+### Headless completion
+
+For `--headless` workers there is no screen to read. `run_dir/status` holds the literal mode string `headless` at spawn and is overwritten with the numeric **exit code** only on completion; `last-message.md` appears only after the worker finishes. Wait until `status` matches `^[0-9]+$` (or the spawned pid exits) — never treat `status != running` as done. (`CCO-C94F4705D7`)
+
 ## Closing Tabs
 
 Prefer the printed `close_command`.
@@ -130,6 +134,17 @@ cmux close-surface --json --workspace <workspace> --surface <surface>
 ```
 
 Do not rely on control keys to close agent TUIs; they may be intercepted.
+
+## Aborting Or Replacing A Worker
+
+To swap a running worker (e.g. it was spawned in the wrong mode), stop its process tree and revert only what it touched:
+
+```bash
+pkill -P <pid>; kill <pid>                    # stop the worker subshell + its codex/claude child
+git checkout -- <files that worker changed>   # diff its changed set against the PRE-task dirty set first
+```
+
+Never `git checkout`/`reset` files that were already dirty before the task — that clobbers unrelated user work. Then respawn correctly (e.g. omit `--headless`). (`CCO-465CB0EAE6`)
 
 ## Known Constraints
 
